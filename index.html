@@ -100,8 +100,31 @@
         .hero-text p { font-size: clamp(1rem, 1.2vw, 1.15rem); color: var(--madera); margin-bottom: 35px; max-width: 450px; }
         
         .hero-imgs { position: relative; height: 100%; min-height: 480px; width: 100%; }
-        .img-principal { width: 85%; height: 75%; object-fit: cover; border-radius: 180px 180px 20px 20px; box-shadow: 0 30px 60px rgba(58, 41, 33, 0.15); position: absolute; top: 0; right: 0; }
-        .img-secundaria { width: 50%; height: 38%; object-fit: cover; border-radius: 20px; border: 6px solid var(--crema); position: absolute; bottom: 10px; left: 0; box-shadow: 0 20px 40px rgba(58, 41, 33, 0.1); z-index: 2; }
+        
+        /* Aquí aplicamos object-fit cover para que el video llene el espacio sin deformarse */
+        .img-principal { 
+            width: 85%; 
+            height: 75%; 
+            object-fit: cover; 
+            border-radius: 180px 180px 20px 20px; 
+            box-shadow: 0 30px 60px rgba(58, 41, 33, 0.15); 
+            position: absolute; 
+            top: 0; 
+            right: 0; 
+        }
+        
+        .img-secundaria { 
+            width: 50%; 
+            height: 38%; 
+            object-fit: cover; 
+            border-radius: 20px; 
+            border: 6px solid var(--crema); 
+            position: absolute; 
+            bottom: 10px; 
+            left: 0; 
+            box-shadow: 0 20px 40px rgba(58, 41, 33, 0.1); 
+            z-index: 2; 
+        }
 
         /* --- MARQUEE --- */
         .marquee { background-color: var(--madera); color: var(--crema); padding: 15px 0; overflow: hidden; white-space: nowrap; display: flex; font-family: var(--fuente-titulos); font-size: clamp(1.2rem, 2vw, 1.5rem); font-style: italic; }
@@ -176,13 +199,11 @@
             .nav-btn { font-size: 0.75rem; padding: 4px 6px; }
             .btn-nav-principal { padding: 6px 12px; font-size: 0.75rem; }
             
-            /* --- DISEÑO DEL FOOTER EXACTO A LA CAPTURA 1 --- */
             .footer-grid { 
-                grid-template-columns: 1fr 1fr; /* Menú y Contacto lado a lado */
+                grid-template-columns: 1fr 1fr; 
                 text-align: left;
                 gap: 30px 15px;
             }
-            /* El primer bloque (Logo + Marca) ocupa todo el ancho y se centra */
             .footer-grid > div:first-child {
                 grid-column: 1 / -1;
                 text-align: center;
@@ -235,9 +256,14 @@
             <p>Piezas únicas que combinan la calidez de la madera artesanal con la elegancia del diseño contemporáneo.</p>
             <a href="catalogo.html" class="btn-nav-principal" style="padding: 14px 32px; font-size: 0.95rem; display: inline-block;">Explorar Catálogo ↓</a>
         </div>
+        
+        <!-- AQUÍ ESTÁN LOS VIDEOS REEMPLAZANDO A LAS IMÁGENES -->
         <div class="hero-imgs">
-            <img class="img-principal" src="Imagenes/cerca.jpeg" alt="Mueblería Salmerón">
-            <img class="img-secundaria" src="Imagenes/galletica.jpeg" alt="Detalle madera">
+            <!-- Video grande (Forma de arco) -->
+            <video class="img-principal" src="Videos/13691884-hd_1920_1080_25fps.mp4" autoplay loop muted playsinline></video>
+            
+            <!-- Video pequeño (Superpuesto abajo a la izquierda) -->
+            <video class="img-secundaria" src="Videos/13952414-4096_2160_50fps.mp4" autoplay loop muted playsinline></video>
         </div>
     </section>
 
