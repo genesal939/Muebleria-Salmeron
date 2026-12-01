@@ -104,11 +104,12 @@
             height: 100%; 
             min-height: 480px; 
             width: 100%; 
+            display: flex;
+            justify-content: flex-end; /* Alinea el cuadro a la derecha */
+            align-items: center;
         }
 
-        /* --- CONTENEDORES DE VIDEO (HERO) --- */
-        
-        /* Contenedor Video Principal */
+        /* --- ÚNICO CONTENEDOR DE VIDEO (FORMA DE ARCO) --- */
         .video-hero-wrapper {
             width: 85%; 
             height: 75%; 
@@ -119,34 +120,19 @@
             box-shadow: 0 30px 60px rgba(58, 41, 33, 0.15); 
             overflow: hidden; 
             background-color: var(--espresso); 
+            
+            /* Flexbox para dividir el cuadro en dos */
+            display: flex;
+            flex-direction: column;
+            gap: 4px; /* Línea divisoria sutil entre los dos videos */
         }
 
-        /* Contenedor Video Secundario */
-        .video-secundario-wrapper {
-            width: 50%; 
-            height: 38%; 
-            position: absolute; 
-            bottom: 10px; 
-            left: 0; 
-            border-radius: 20px; 
-            border: 6px solid var(--crema); 
-            box-shadow: 0 20px 40px rgba(58, 41, 33, 0.1); 
-            z-index: 2; 
-            overflow: hidden;
-            background-color: var(--espresso); /* Fondo oscuro por si falla */
-        }
-
-        /* Estilos forzados para ambos videos */
-        .video-hero-wrapper video,
-        .video-secundario-wrapper video {
-            position: absolute;
-            top: 0;
-            left: 0;
+        /* Estilos de los videos dentro del cuadro */
+        .video-hero-wrapper video {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: 50%; /* Cada video ocupa la mitad del cuadro */
+            object-fit: cover; /* Llena el espacio sin deformarse */
             display: block;
-            background-color: var(--espresso); /* Evita el cuadro blanco si el video no carga */
         }
 
         /* --- MARQUEE --- */
@@ -210,18 +196,14 @@
         @media (max-width: 950px) {
             .hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; gap: 30px; }
             .hero-text p { margin: 0 auto 30px auto; }
-            .hero-imgs { min-height: 380px; margin-top: 10px; width: 100%; }
+            .hero-imgs { min-height: 380px; margin-top: 10px; width: 100%; justify-content: center; }
             
             .video-hero-wrapper { 
                 width: 85%; 
                 height: 100%; 
                 border-radius: 120px 120px 20px 20px; 
-                right: 50%; 
-                transform: translateX(50%); 
+                right: auto; /* Resetea el posicionamiento para centrar */
             }
-            .video-secundario-wrapper { 
-                display: none; /* Ocultamos el video pequeño en celular */
-            } 
         }
 
         @media (max-width: 768px) {
@@ -289,27 +271,23 @@
             <a href="catalogo.html" class="btn-nav-principal" style="padding: 14px 32px; font-size: 0.95rem; display: inline-block;">Explorar Catálogo ↓</a>
         </div>
         
-        <!-- SECCIÓN DE VIDEOS -->
+        <!-- CONTENEDOR ÚNICO CON LOS DOS VIDEOS ADENTRO -->
         <div class="hero-imgs">
-            
-            <!-- Video Principal -->
             <div class="video-hero-wrapper">
+                <!-- Video Arriba -->
                 <video 
                     src="Videos/13691884-hd_1920_1080_25fps.mp4" 
                     poster="Imagenes/cerca.jpeg" 
                     autoplay loop muted playsinline>
                 </video>
-            </div>
-            
-            <!-- Video Secundario -->
-            <div class="video-secundario-wrapper">
+                
+                <!-- Video Abajo -->
                 <video 
                     src="Videos/13952414-4096_2160_50fps.mp4" 
                     poster="Imagenes/galletica.jpeg" 
                     autoplay loop muted playsinline>
                 </video>
             </div>
-
         </div>
     </section>
 
