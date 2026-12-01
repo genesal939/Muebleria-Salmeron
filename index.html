@@ -99,7 +99,6 @@
         .hero-text h1 span { font-style: italic; color: var(--caramelo); }
         .hero-text p { font-size: clamp(1rem, 1.2vw, 1.15rem); color: var(--madera); margin-bottom: 35px; max-width: 450px; }
         
-        /* --- NUEVOS CONTENEDORES DE VIDEO (HERO) --- */
         .hero-imgs { 
             position: relative; 
             height: 100%; 
@@ -107,6 +106,8 @@
             width: 100%; 
         }
 
+        /* --- CONTENEDORES DE VIDEO (HERO) --- */
+        
         /* Contenedor Video Principal */
         .video-hero-wrapper {
             width: 85%; 
@@ -117,14 +118,7 @@
             border-radius: 180px 180px 20px 20px; 
             box-shadow: 0 30px 60px rgba(58, 41, 33, 0.15); 
             overflow: hidden; 
-            background-color: var(--espresso); /* Color de fondo mientras carga */
-        }
-
-        .video-hero-wrapper video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* Hace que el video llene el cuadro sin deformarse */
-            display: block;
+            background-color: var(--espresso); 
         }
 
         /* Contenedor Video Secundario */
@@ -139,14 +133,20 @@
             box-shadow: 0 20px 40px rgba(58, 41, 33, 0.1); 
             z-index: 2; 
             overflow: hidden;
-            background-color: var(--madera); /* Color de fondo mientras carga */
+            background-color: var(--espresso); /* Fondo oscuro por si falla */
         }
 
+        /* Estilos forzados para ambos videos */
+        .video-hero-wrapper video,
         .video-secundario-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
+            background-color: var(--espresso); /* Evita el cuadro blanco si el video no carga */
         }
 
         /* --- MARQUEE --- */
@@ -289,10 +289,10 @@
             <a href="catalogo.html" class="btn-nav-principal" style="padding: 14px 32px; font-size: 0.95rem; display: inline-block;">Explorar Catálogo ↓</a>
         </div>
         
-        <!-- SECCIÓN DE VIDEOS CORREGIDA -->
+        <!-- SECCIÓN DE VIDEOS -->
         <div class="hero-imgs">
             
-            <!-- Contenedor Video Grande -->
+            <!-- Video Principal -->
             <div class="video-hero-wrapper">
                 <video 
                     src="Videos/13691884-hd_1920_1080_25fps.mp4" 
@@ -301,7 +301,7 @@
                 </video>
             </div>
             
-            <!-- Contenedor Video Pequeño -->
+            <!-- Video Secundario -->
             <div class="video-secundario-wrapper">
                 <video 
                     src="Videos/13952414-4096_2160_50fps.mp4" 
